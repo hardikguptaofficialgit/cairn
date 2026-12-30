@@ -1,0 +1,20 @@
+{
+  "name": "cairn",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cairn - a long-horizon personal agent that remembers your decisions and finishes what you started. Built on Moss Inference.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "bench": "node --env-file-if-exists=.env bench/latency.js",
+    "seed": "node --env-file-if-exists=.env seed/seed.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@moss-js/moss": "^1.30.0",
+    "puppeteer-core": "^26.3.0"
+  }
+}
