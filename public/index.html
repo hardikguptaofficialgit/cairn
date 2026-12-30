@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cairn - the agent that remembers what you decided</title>
+<link rel="stylesheet" href="/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141418'/%3E%3Cpath d='M16 6l6 20H10z' fill='%23e8c17a'/%3E%3C/svg%3E" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path d="M16 4l7 24H9z" fill="#e8c17a" opacity=".95"/>
+      <path d="M16 13l5 15h-10z" fill="#141418" opacity=".35"/>
+    </svg>
+    <div>
+      <h1>Cairn</h1>
+      <p class="tag">A long-horizon agent that remembers your decisions and finishes what you started.</p>
+    </div>
+  </div>
+  <div class="hud" id="hud">
+    <div class="hud-item"><span class="k">mode</span><span class="v" id="mode">…</span></div>
+    <div class="hud-item"><span class="k">ttft p50</span><span class="v" id="p50">–</span></div>
+    <div class="hud-item"><span class="k">ttft p90</span><span class="v" id="p90">–</span></div>
+    <div class="hud-item"><span class="k">memory</span><span class="v" id="mem">–</span></div>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="panel trail">
+    <div class="panel-head">
+      <h2>Trail</h2>
+      <form id="goal-form" class="inline">
+        <input id="goal-title" placeholder="New goal, e.g. Follow up with Jetayu before the deadline" />
+        <button type="submit">Plan it</button>
+      </form>
+    </div>
+    <div id="goals" class="goals"></div>
+  </section>
+
+  <section class="panel ask">
+    <div class="panel-head">
+      <h2>Ask</h2>
+      <span class="hint">Answers are grounded in memory. First token time is measured, not claimed.</span>
+    </div>
+    <div id="thread" class="thread">
+      <div class="bubble agent">
+        <p>Ask me what is due, what you decided about a company, or what to do next. I keep the memory; you do not have to.</p>
+      </div>
+    </div>
+    <form id="ask-form" class="composer">
+      <input id="ask-input" placeholder="What closes this week?" autocomplete="off" />
+      <button type="submit">Ask</button>
+    </form>
+    <div class="recall">
+      <span class="k">recalled</span>
+      <ul id="recall-list"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="footer-status">loading…</span>
+  <span class="sep">·</span>
+  <span>Built for the Moss Inference Hackathon, Long-Horizon Agents track.</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
