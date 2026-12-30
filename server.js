@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { mossStatus } from './lib/moss.js';
 import { recall, remember, memorySize, memoryIndexName } from './lib/memory.js';
 import { answer, createGoal, runGoal, listGoals, recoverInterrupted } from './lib/agent.js';
-import { readState, percentiles } from './lib/store.js';
+import { readState, percentiles, withState, newId } from './lib/store.js';
+import { bootstrapIfEmpty } from './lib/bootstrap.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -164,6 +165,9 @@ const server = http.createServer(async (req, res) => {
     res.end();
   }
 });
+
+const seeded = await bootstrapIfEmpty();
+if (seeded) console.log(`  bootstrapped ${seeded.memories} memories and ${seeded.commitments} commitments`);
 
 const interrupted = await recoverInterrupted();
 server.listen(PORT, () => {
